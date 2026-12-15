@@ -36,20 +36,34 @@ export default function Contact() {
   const [form, setForm] = useState<FormState>(EMPTY_FORM)
   const [submitting, setSubmitting] = useState(false)
   const [submitted, setSubmitted] = useState(false)
+  const [error, setError] = useState('')
   const f = CONTACT_SECTION.fields
 
   const update = (field: keyof FormState) => (event: { target: { value: string } }) =>
     setForm((current) => ({ ...current, [field]: event.target.value }))
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     setSubmitting(true)
-    // Client-side handoff only: connect this to your CRM or email endpoint.
-    window.setTimeout(() => {
-      setSubmitting(false)
+    setError('')
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      })
+      if (!response.ok) {
+        const data = (await response.json().catch(() => null)) as { error?: string } | null
+        setError(data?.error ?? 'Could not send your message. Please try again.')
+        return
+      }
       setSubmitted(true)
       setForm(EMPTY_FORM)
-    }, 700)
+    } catch {
+      setError('Could not send your message. Please check your connection and try again.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -181,6 +195,12 @@ export default function Contact() {
                       <textarea required name="message" rows={5} value={form.message} onChange={update('message')} placeholder={f.message} className={`${FIELD_CLASS} resize-y pt-4`} />
                     </Field>
                   </div>
+
+                  {error && (
+                    <p role="alert" className="sm:col-span-2 text-center text-sm text-accent">
+                      {error}
+                    </p>
+                  )}
 
                   <div className="sm:col-span-2">
                     <button
