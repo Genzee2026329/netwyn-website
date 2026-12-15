@@ -500,6 +500,8 @@ export const FOOTER = {
   social: [
     { label: 'Facebook', href: 'https://www.facebook.com/share/1A3oJgKYsr/' },
     { label: 'Instagram', href: 'https://www.instagram.com/netwyn.place' },
+    { label: 'TikTok', href: 'https://www.tiktok.com/@netwynplace' },
+    { label: 'X (Twitter)', href: 'https://x.com/netwyn' },
   ],
   legal: [
     { label: 'Privacy', href: '#' },
