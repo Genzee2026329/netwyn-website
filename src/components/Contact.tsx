@@ -14,6 +14,9 @@ type FormState = {
 
 const EMPTY_FORM: FormState = { name: '', email: '', phone: '', interest: '', message: '' }
 
+/** Formspree form that emails each enquiry to the team inbox. */
+const FORM_ENDPOINT = 'https://formspree.io/f/xvkrrnvz'
+
 const FIELD_CLASS =
   'w-full rounded-2xl border border-line bg-paper py-4 pl-12 pr-4 text-sm text-ink placeholder:text-subtle transition-colors duration-200 focus:border-accent focus:outline-none'
 
@@ -47,14 +50,13 @@ export default function Contact() {
     setSubmitting(true)
     setError('')
     try {
-      const response = await fetch('/api/contact', {
+      const response = await fetch(FORM_ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(form),
       })
       if (!response.ok) {
-        const data = (await response.json().catch(() => null)) as { error?: string } | null
-        setError(data?.error ?? 'Could not send your message. Please try again.')
+        setError('Could not send your message. Please try again.')
         return
       }
       setSubmitted(true)
