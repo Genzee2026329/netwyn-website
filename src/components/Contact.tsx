@@ -15,7 +15,7 @@ type FormState = {
 const EMPTY_FORM: FormState = { name: '', email: '', phone: '', interest: '', message: '' }
 
 /** Formspree form that emails each enquiry to the team inbox. */
-const FORM_ENDPOINT = 'https://formspree.io/f/xvkrrnvz'
+const FORM_ENDPOINT = 'https://formspree.io/f/xrpkljjb'
 
 const FIELD_CLASS =
   'w-full rounded-2xl border border-line bg-paper py-4 pl-12 pr-4 text-sm text-ink placeholder:text-subtle transition-colors duration-200 focus:border-accent focus:outline-none'
