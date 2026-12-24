@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Menu, Phone, X } from 'lucide-react'
-import { CONTACT, NAV_CTA, NAV_LINKS } from '../constants'
+import { BOOKING, CONTACT, NAV_CTA, NAV_LINKS } from '../constants'
 import Logo from './Logo'
 
 /** Transparent over the hero, then a white bar once the page scrolls. */
@@ -57,6 +57,16 @@ export default function Navbar() {
           >
             <Phone className="h-4 w-4" aria-hidden="true" />
             {CONTACT.phone}
+          </a>
+          <a
+            href={BOOKING.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`hidden rounded-full border px-5 py-2.5 text-sm font-medium transition-colors duration-300 md:inline-flex ${
+              light ? 'border-white text-white hover:bg-white hover:text-ink' : 'border-ink text-ink hover:bg-ink hover:text-white'
+            }`}
+          >
+            {BOOKING.label}
           </a>
           <a
             href={NAV_CTA.href}

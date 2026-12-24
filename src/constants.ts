@@ -63,6 +63,14 @@ export const NAV_LINKS = [
 
 export const NAV_CTA = { label: 'JOIN TODAY', href: '#contact' } as const
 
+/** Calendly booking for a 30-minute slot, used in the menu and the contact section. */
+export const BOOKING = {
+  url: 'https://calendly.com/info-genzeefleet/30min',
+  label: 'BOOK A SLOT',
+  heading: 'Book a 30-min slot',
+  description: 'Pick a time that suits you and we will confirm the slot by email.',
+} as const
+
 /* ------------------------------------------------------------------ */
 /* Hero                                                                */
 /* ------------------------------------------------------------------ */

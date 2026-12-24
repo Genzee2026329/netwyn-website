@@ -2,6 +2,7 @@ import { useState, type FormEvent, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowRight, CheckCircle2, ChevronDown, Lock, Mail, MapPin, Pencil, Phone, User } from 'lucide-react'
 import { CONTACT_SECTION } from '../constants'
+import Booking from './Booking'
 import { Reveal } from './shared'
 
 type FormState = {
@@ -13,9 +14,6 @@ type FormState = {
 }
 
 const EMPTY_FORM: FormState = { name: '', email: '', phone: '', interest: '', message: '' }
-
-/** Calendly page where visitors book a 30-minute slot. */
-const BOOKING_URL = 'https://calendly.com/info-genzeefleet/30min'
 
 /** Formspree form that emails each enquiry to the team inbox. */
 const FORM_ENDPOINT = 'https://formspree.io/f/xrpkljjb'
@@ -104,15 +102,7 @@ export default function Contact() {
             })}
           </ul>
 
-          <a
-            href={BOOKING_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-8 flex w-full items-center justify-center gap-3 rounded-full bg-accent py-4 text-xs font-medium uppercase tracking-[0.16em] text-white transition-colors duration-300 hover:bg-ink"
-          >
-            Book a 30-min slot
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </a>
+          <Booking />
 
           <div className="mt-6 rounded-3xl bg-paper p-6 sm:p-8">
             <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-subtle">{CONTACT_SECTION.gettingHere.label}</p>
