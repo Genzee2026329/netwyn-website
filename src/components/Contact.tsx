@@ -102,7 +102,6 @@ export default function Contact() {
             })}
           </ul>
 
-          <Booking />
 
           <div className="mt-6 rounded-3xl bg-paper p-6 sm:p-8">
             <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-subtle">{CONTACT_SECTION.gettingHere.label}</p>
@@ -226,6 +225,10 @@ export default function Contact() {
             </AnimatePresence>
           </div>
         </Reveal>
+      </div>
+
+      <div className="mx-auto mt-20 max-w-7xl px-2 sm:px-5 lg:mt-28 lg:px-8">
+        <Booking />
       </div>
     </section>
   )
