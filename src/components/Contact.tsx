@@ -160,7 +160,7 @@ export default function Contact() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="mt-10 grid flex-1 gap-6 sm:grid-cols-2"
+                  className="mt-10 grid content-start gap-6 sm:grid-cols-2"
                 >
                   <div className="sm:col-span-2 sm:grid sm:grid-cols-2 sm:gap-6">
                     <Field label={f.name} icon={<User className="h-4 w-4" />}>
