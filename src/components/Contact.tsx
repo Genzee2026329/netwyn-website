@@ -126,8 +126,8 @@ export default function Contact() {
           </div>
         </Reveal>
 
-        <Reveal delay={0.1} className="lg:col-span-7">
-          <div className="rounded-[28px] bg-paper p-6 shadow-[0_24px_60px_-28px_rgba(15,23,42,0.18)] sm:p-10 lg:p-12">
+        <Reveal delay={0.1} className="h-full lg:col-span-7">
+          <div className="flex h-full flex-col rounded-[28px] bg-paper p-6 shadow-[0_24px_60px_-28px_rgba(15,23,42,0.18)] sm:p-10 lg:p-12">
             <h3 className="font-sans text-xl font-medium uppercase tracking-[-0.01em] text-ink sm:text-2xl">
               {CONTACT_SECTION.formHeading}
             </h3>
@@ -160,7 +160,7 @@ export default function Contact() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
-                  className="mt-10 grid gap-6 sm:grid-cols-2"
+                  className="mt-10 grid flex-1 gap-6 sm:grid-cols-2"
                 >
                   <div className="sm:col-span-2 sm:grid sm:grid-cols-2 sm:gap-6">
                     <Field label={f.name} icon={<User className="h-4 w-4" />}>
